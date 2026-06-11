@@ -13,7 +13,7 @@ if not hasattr(_column_transformer, "_RemainderColsList"):
     _column_transformer._RemainderColsList = _RemainderColsList
 
 # Load model
-model = joblib.load("nids_model.pkl")
+model = joblib.load("nids_model1.pkl")
 
 app = FastAPI(
     title="Network Intrusion Detection System",
@@ -83,7 +83,7 @@ def predict(data: NetworkRequest):
     else:
         probability = float(model.predict(df)[0])
 
-    threshold = 0.01
+    threshold = 0.04
 
     prediction = int(probability >= threshold)
 
