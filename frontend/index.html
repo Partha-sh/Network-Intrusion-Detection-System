@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage NIDS Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="screen">
+    <header>
+      <div class="banner">NETWORK INTRUSION DETECTION</div>
+      <p class="subtitle">A retro inspection panel for your model</p>
+    </header>
+
+    <main>
+      <section class="panel panel--pale">
+        <h2>Input Metrics</h2>
+        <form id="nids-form">
+          <div class="field-grid">
+            <label>duration<input name="duration" data-type="int" value="0" /></label>
+            <label>protocol_type<input name="protocol_type" data-type="text" value="tcp" /></label>
+            <label>service<input name="service" data-type="text" value="http" /></label>
+            <label>flag<input name="flag" data-type="text" value="SF" /></label>
+            <label>src_bytes<input name="src_bytes" data-type="int" value="0" /></label>
+            <label>dst_bytes<input name="dst_bytes" data-type="int" value="0" /></label>
+            <label>land<input name="land" data-type="int" value="0" /></label>
+            <label>wrong_fragment<input name="wrong_fragment" data-type="int" value="0" /></label>
+            <label>urgent<input name="urgent" data-type="int" value="0" /></label>
+            <label>hot<input name="hot" data-type="int" value="0" /></label>
+            <label>num_failed_logins<input name="num_failed_logins" data-type="int" value="0" /></label>
+            <label>logged_in<input name="logged_in" data-type="int" value="0" /></label>
+            <label>num_compromised<input name="num_compromised" data-type="int" value="0" /></label>
+            <label>root_shell<input name="root_shell" data-type="int" value="0" /></label>
+            <label>su_attempted<input name="su_attempted" data-type="int" value="0" /></label>
+            <label>num_root<input name="num_root" data-type="int" value="0" /></label>
+            <label>num_file_creations<input name="num_file_creations" data-type="int" value="0" /></label>
+            <label>num_shells<input name="num_shells" data-type="int" value="0" /></label>
+            <label>num_access_files<input name="num_access_files" data-type="int" value="0" /></label>
+            <label>num_outbound_cmds<input name="num_outbound_cmds" data-type="int" value="0" /></label>
+            <label>is_host_login<input name="is_host_login" data-type="int" value="0" /></label>
+            <label>is_guest_login<input name="is_guest_login" data-type="int" value="0" /></label>
+          </div>
+
+          <div class="field-grid">
+            <label>count<input name="count" data-type="int" value="0" /></label>
+            <label>srv_count<input name="srv_count" data-type="int" value="0" /></label>
+            <label>serror_rate<input name="serror_rate" data-type="float" value="0.0" /></label>
+            <label>srv_serror_rate<input name="srv_serror_rate" data-type="float" value="0.0" /></label>
+            <label>rerror_rate<input name="rerror_rate" data-type="float" value="0.0" /></label>
+            <label>srv_rerror_rate<input name="srv_rerror_rate" data-type="float" value="0.0" /></label>
+            <label>same_srv_rate<input name="same_srv_rate" data-type="float" value="0.0" /></label>
+            <label>diff_srv_rate<input name="diff_srv_rate" data-type="float" value="0.0" /></label>
+            <label>srv_diff_host_rate<input name="srv_diff_host_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_count<input name="dst_host_count" data-type="int" value="0" /></label>
+            <label>dst_host_srv_count<input name="dst_host_srv_count" data-type="int" value="0" /></label>
+            <label>dst_host_same_srv_rate<input name="dst_host_same_srv_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_diff_srv_rate<input name="dst_host_diff_srv_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_same_src_port_rate<input name="dst_host_same_src_port_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_srv_diff_host_rate<input name="dst_host_srv_diff_host_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_serror_rate<input name="dst_host_serror_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_srv_serror_rate<input name="dst_host_srv_serror_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_rerror_rate<input name="dst_host_rerror_rate" data-type="float" value="0.0" /></label>
+            <label>dst_host_srv_rerror_rate<input name="dst_host_srv_rerror_rate" data-type="float" value="0.0" /></label>
+          </div>
+
+          <div class="actions">
+            <button type="submit">ANALYZE</button>
+            <button type="reset" class="secondary">RESET</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel--dark">
+        <h2>Prediction Report</h2>
+        <div id="result" class="result-box">
+          <p class="hint">Submit the form to view model output.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Powered by your FastAPI intrusion detection service</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

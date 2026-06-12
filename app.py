@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import pandas as pd
 import joblib
@@ -12,13 +16,19 @@ if not hasattr(_column_transformer, "_RemainderColsList"):
 
     _column_transformer._RemainderColsList = _RemainderColsList
 
-# Load model
-model = joblib.load("nids_model1.pkl")
+BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+MODEL_PATH = BASE_DIR / "nids_model1.pkl"
+
+# Load model using an absolute path so startup works from any cwd.
+model = joblib.load(MODEL_PATH)
 
 app = FastAPI(
     title="Network Intrusion Detection System",
     version="1.0"
 )
+
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
 # Request Schema
 class NetworkRequest(BaseModel):
@@ -67,9 +77,12 @@ class NetworkRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {
-        "message": "Network Intrusion Detection API Running"
-    }
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/health")
+def health():
+    return {"message": "Network Intrusion Detection API Running"}
 
 
 @app.post("/predict")
@@ -94,3 +107,9 @@ def predict(data: NetworkRequest):
         "attack_probability": round(float(probability), 4),
         "threshold": threshold
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)
